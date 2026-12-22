@@ -1,0 +1,72 @@
+{
+  "brand": {
+    "name": "Showcase",
+    "icon": "icon.png"
+  },
+  "fonts": {
+    "regular": "fonts/r.ttf",
+    "italic": "fonts/i.ttf"
+  },
+  "background": [
+    "#1c1842",
+    "#4b3fd6"
+  ],
+  "text": "#ffffff",
+  "subtitle": "#d6d2ff",
+  "glows": [
+    {
+      "x": 1,
+      "y": 0.55,
+      "r": 620,
+      "colour": "#ff9a6b55"
+    },
+    {
+      "x": 2,
+      "y": 0.75,
+      "r": 620,
+      "colour": "#7fe3ff44"
+    }
+  ],
+  "panels": [
+    {
+      "brand": true,
+      "headline": [
+        "Show it",
+        "*being used*"
+      ],
+      "subtitle": "Six skills for product visuals",
+      "phone": {
+        "image": "mockups/phone.png",
+        "tilt": -5,
+        "y": 0.66,
+        "width": 0.8
+      }
+    },
+    {
+      "headline": [
+        "Pick a skill,",
+        "*get the shot*"
+      ],
+      "subtitle": "Stills, clips and store panels",
+      "phone": {
+        "image": "mockups/phone-selected.png",
+        "tilt": 5,
+        "y": 0.63,
+        "width": 0.82
+      }
+    },
+    {
+      "headline": [
+        "A finished set,",
+        "*no Figma*"
+      ],
+      "subtitle": "Composed from one config file",
+      "phone": {
+        "image": "mockups/phone.png",
+        "tilt": -3,
+        "y": 0.66,
+        "width": 0.8
+      }
+    }
+  ]
+}

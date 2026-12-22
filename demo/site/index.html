@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Product showcase skills</title>
+<style>
+  :root { --bg:#f6f4ef; --ink:#17161c; --soft:#66636f; --card:#fff; --line:#e5e1d8; --accent:#4b3fd6; }
+  * { box-sizing:border-box; margin:0; padding:0 }
+  body { background:var(--bg); color:var(--ink); font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; padding:40px 48px }
+  h1 { font-size:44px; letter-spacing:-.025em; line-height:1.05 }
+  h1 em { font-style:normal; color:var(--accent) }
+  .sub { color:var(--soft); font-size:18px; margin:10px 0 24px }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px }
+  button { font:inherit; color:inherit; cursor:pointer }
+  .card { text-align:left; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; transition:border-color .2s, box-shadow .2s }
+  .card b { display:block; font-size:17px; margin-bottom:4px }
+  .card span { color:var(--soft); font-size:14px }
+  .card small { display:block; margin-bottom:10px; font-size:11px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent) }
+  .card[aria-pressed="true"] { border-color:var(--accent); box-shadow:0 0 0 3px rgba(75,63,214,.18) }
+  .detail { margin-top:16px; background:var(--ink); color:#fff; border-radius:14px; padding:18px 20px; display:flex; gap:20px; align-items:center; justify-content:space-between; min-height:92px }
+  .detail p { font-size:15px; color:#c9c6d6 }
+  .detail strong { display:block; color:#fff; font-size:19px }
+  .detail button { flex:none; background:#fff; color:var(--ink); border:0; border-radius:10px; padding:11px 18px; font-weight:600 }
+  .detail button.done { background:#b8f2c9 }
+  @media (max-width:700px) {
+    body { padding:74px 20px 40px }
+    h1 { font-size:36px }
+    .sub { font-size:16px; margin-bottom:18px }
+    .grid { grid-template-columns:1fr; gap:9px }
+    .card { padding:12px 16px }
+    .card small { margin-bottom:3px }
+    .detail { display:none }
+  }
+</style>
+<body>
+<h1>Show your product <em>doing the thing</em></h1>
+<p class="sub">Six Claude Code skills: from a story to mockups, clips and store screenshots.</p>
+<div class="grid">
+  <button class="card" data-s="showcase-orchestrator" data-d="Runs the whole pipeline, from brief to web-ready files, and reviews every output."><small>Run it all</small><b>Orchestrator</b><span>Brief to finished assets</span></button>
+  <button class="card" data-s="feature-showcase-script" data-d="Writes the beats, captions, timing and capture plan for showing one feature."><small>Story</small><b>Showcase script</b><span>What to show, and why</span></button>
+  <button class="card" data-s="shot-director" data-d="Chooses devices, screens and framing, and plans how the camera moves."><small>Direction</small><b>Shot director</b><span>Devices, framing, motion</span></button>
+  <button class="card" data-s="rotato-screenshots" data-d="Captures at the device's exact size and renders 3D mockups from the command line."><small>Stills</small><b>Mockups</b><span>Screens inside real devices</span></button>
+  <button class="card" data-s="product-clips" data-d="Records real clicks and typing, then frames each moment with a readable camera."><small>Video</small><b>Product clips</b><span>The product, being used</span></button>
+  <button class="card" data-s="app-store-screenshots" data-d="Composes headlines and tilted devices into one panorama, sliced into store panels."><small>Store</small><b>App Store panels</b><span>A finished set, no Figma</span></button>
+</div>
+<div class="detail" id="detail">
+  <div><strong id="name">Pick a skill</strong><p id="text">Each one works alone. Together they make a launch.</p></div>
+  <button id="copy" hidden>Copy prompt</button>
+</div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  document.querySelectorAll(".card").forEach((c) => c.addEventListener("click", () => {
+    document.querySelectorAll(".card").forEach((o) => o.setAttribute("aria-pressed", o === c));
+    $("name").textContent = c.dataset.s; $("text").textContent = c.dataset.d;
+    const b = $("copy"); b.hidden = false; b.textContent = "Copy prompt"; b.className = "";
+  }));
+  $("copy").addEventListener("click", (e) => {
+    navigator.clipboard?.writeText("Use " + $("name").textContent + " on this project").catch(() => {});
+    e.target.textContent = "Copied ✓"; e.target.className = "done";
+  });
+</script>
+</body>
+</html>

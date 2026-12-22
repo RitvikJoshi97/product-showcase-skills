@@ -1,0 +1,3 @@
+{ "baseUrl": "http://localhost:4173", "screen": [1320, 2868], "scale": 3, "platform": "iphone",
+  "shots": [ { "name": "phone", "path": "/" },
+             { "name": "phone-selected", "steps": [ { "click": "[data-s=product-clips]" }, { "wait": 400 } ] } ] }

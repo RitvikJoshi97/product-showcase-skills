@@ -1,0 +1,2 @@
+{ "baseUrl": "http://localhost:4173", "screen": [3024, 1964], "scale": 3, "platform": "mac",
+  "shots": [ { "name": "laptop", "path": "/", "steps": [ { "click": "[data-s=product-clips]" }, { "mouse": [1, 1] }, { "wait": 500 } ] } ] }
